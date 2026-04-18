@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赵晨旭了解度测试</title>
+<style>
+body{background:#111;color:#fff;font-family:微软雅黑;padding:20px;}
+#console{background:#222;padding:20px;border-radius:10px;height:500px;overflow-y:auto;line-height:1.8}
+input{background:#333;color:#fff;border:none;padding:8px;width:100%;margin-top:10px;font-size:16px}
+</style>
+</head>
+<body>
+<div id="console"></div>
+<input id="input" placeholder="输入A/B/C/D 按回车">
+<script>
+const c=document.getElementById("console");
+const i=document.getElementById("input");
+let score=0;
+
+function p(t){
+const d=document.createElement("div");
+d.textContent=t;
+c.appendChild(d);
+c.scrollTop=c.scrollHeight;
+}
+
+function ask(q,opts,map){
+return new Promise(r=>{
+p(q);
+opts.forEach(o=>p(o));
+i.onkeydown=e=>{
+if(e.key=="Enter"){
+const a=i.value.toUpperCase();
+i.value="";
+const s=map[a]||0;
+r(s);
+}
+}
+})
+}
+
+async function run(){
+p("===== 赵晨旭了解度测试 =====");
+p("");
+
+score+=await ask("1.赵晨旭的生日是",["A.2007.10.24","B.2007.9.14","C.2006.9.6","D.2008.3.26"],{A:10,B:6,C:0,D:0});
+score+=await ask("2.最喜欢的水果",["A.蓝莓","B.葡萄","C.西瓜","D.芒果"],{A:10,B:0,C:0,D:-5});
+score+=await ask("3.最喜欢的食物",["A.螺蛳粉","B.榴莲螺蛳粉","C.臭豆腐榴莲螺蛳粉","D.加辣臭豆腐榴莲螺蛳粉"],{A:5,B:5,C:5,D:10});
+score+=await ask("4.哪个不是人生理想",["A.一直睡觉","B.吃遍天下","C.商业巨鳄","D.物理变好"],{A:-5,B:-3,C:0,D:10});
+score+=await ask("5.最喜欢的颜色",["A.黑色","B.绿色","C.蓝色","D.粉色"],{A:0,B:0,C:10,D:6});
+score+=await ask("6.5+6=？",["A.6","B.11","C.3","D.7"],{A:-3,B:10,C:-3,D:-3});
+score+=await ask("7.更符合的症状",["A.肌肤饥渴症","B.接触恐惧症","C.厌食症","D.失眠症"],{A:-3,B:10,C:0,D:0});
+score+=await ask("8.点外卖最纠结",["A.太贵","B.不知道吃啥","C.怕不好吃","D.算了不吃"],{A:0,B:10,C:6,D:-3});
+score+=await ask("9.人生态度",["A.拼命","B.摆烂","C.耕耘收获","D.让站就坐让坐就躺"],{A:0,B:0,C:3,D:10});
+score+=await ask("10.为什么不打游戏",["A.好好学习","B.晕3D","C.没钱氪金","D.不会玩"],{A:0,B:10,C:6,D:-5});
+
+p("");
+p("========================");
+p("恭喜你做完啦！");
+p("最终得分："+score);
+
+if(score>=80)p("你怎么这么了解我！心有灵犀");
+else if(score>=60)p("再接再厉，很不错啦！");
+else if(score>=0)p("还可以，起码不是负数");
+else p("不是兄弟，你啥意思呢？？？");
+
+i.disabled=true;
+}
+
+run();
+</script>
+</body>
+</html>
